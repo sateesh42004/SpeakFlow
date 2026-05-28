@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from database.database import engine, Base
 from api import routes
 
@@ -6,6 +7,14 @@ from api import routes
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="SpeakFlow API", version="1.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # In production, replace with exact frontend URL
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(routes.router)
 
